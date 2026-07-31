@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Princess</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+    <script src="https://unpkg.com/framer-motion@10.16.4/dist/framer-motion.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+</head>
+<body>
+    <!-- Background Elements -->
+    <div class="background-container">
+        <div class="gradient-bg"></div>
+        <div class="hearts-container" id="hearts"></div>
+        <div class="balloons-container" id="balloons"></div>
+        <div class="stars-container" id="stars"></div>
+        <div class="blobs-container" id="blobs"></div>
+        <div class="particles-container" id="particles"></div>
+        <div class="clouds-container" id="clouds"></div>
+    </div>
+    <!-- Welcome Page -->
+    <div id="page-welcome" class="page active">
+        <div class="welcome-container">
+            <div class="gift-box">
+                <div class="gift-box-body">
+                    <div class="gift-box-ribbon-vertical"></div>
+                    <div class="gift-box-ribbon-horizontal"></div>
+                    <div class="gift-box-bow">
+                        <div class="bow-left"></div>
+                        <div class="bow-right"></div>
+                        <div class="bow-center"></div>
+                    </div>
+                </div>
+                <div class="gift-box-glow"></div>
+            </div>
+            <h1 class="welcome-title">Someone has a special surprise for you...</h1>
+            <p class="welcome-subtitle">Are you ready to find out?</p>
+            <button class="btn-primary btn-pulse" onclick="goToPage('page-question1')">Let's Begin →</button>
+        </div>
+    </div>
+
+    <!-- Question Page 1 -->
+    <div id="page-question1" class="page question-page" data-question="1" data-total="4">
+        <div class="quiz-container">
+            <div class="progress-container">
+                <div class="progress-bar">
+                    <div class="progress-fill" style="width: 25%"></div>
+                </div>
+                <div class="question-number">Question 1 of 4</div>
+            </div>
+            <div class="question-card">
+                <h2>What's your favorite color?</h2>
+            </div>
+            <div class="answer-options">
+                <button class="btn-answer" onclick="selectAnswer(this, 'page-question2')">Red</button>
+                <button class="btn-answer" onclick="selectAnswer(this, 'page-question2')">Blue</button>
+                <button class="btn-answer" onclick="selectAnswer(this, 'page-question2')">Green</button>
+                <button class="btn-answer" onclick="selectAnswer(this, 'page-question2')">Yellow</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Question Page 2 -->
+    <div id="page-question2" class="page question-page" data-question="2" data-total="4">
+        <div class="quiz-container">
+            <div class="progress-container">
+                <div class="progress-bar">
+                    <div class="progress-fill" style="width: 50%"></div>
+                </div>
+                <div class="question-number">Question 2 of 4</div>
+            </div>
+            <div class="question-card">
+                <h2>What's your favorite season?</h2>
+            </div>
+            <div class="answer-options">
+                <button class="btn-answer" onclick="selectAnswer(this, 'page-question3')">Spring</button>
+                <button class="btn-answer" onclick="selectAnswer(this, 'page-question3')">Summer</button>
+                <button class="btn-answer" onclick="selectAnswer(this, 'page-question3')">Autumn</button>
+                <button class="btn-answer" onclick="selectAnswer(this, 'page-question3')">Winter</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Question Page 3 -->
+    <div id="page-question3" class="page question-page" data-question="3" data-total="4">
+        <div class="quiz-container">
+            <div class="progress-container">
+                <div class="progress-bar">
+                    <div class="progress-fill" style="width: 75%"></div>
+                </div>
+                <div class="question-number">Question 3 of 4</div>
+            </div>
+            <div class="question-card">
+                <h2>What's your favorite food?</h2>
+            </div>
+            <div class="answer-options">
+                <button class="btn-answer" onclick="selectAnswer(this, 'page-question4')">Pizza</button>
+                <button class="btn-answer" onclick="selectAnswer(this, 'page-question4')">Sushi</button>
+                <button class="btn-answer" onclick="selectAnswer(this, 'page-question4')">Pasta</button>
+                <button class="btn-answer" onclick="selectAnswer(this, 'page-question4')">Burger</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Question Page 4 -->
+    <div id="page-question4" class="page question-page" data-question="4" data-total="4">
+        <div class="quiz-container">
+            <div class="progress-container">
+                <div class="progress-bar">
+                    <div class="progress-fill" style="width: 100%"></div>
+                </div>
+                <div class="question-number">Question 4 of 4</div>
+            </div>
+            <div class="question-card">
+                <h2>What's your dream destination?</h2>
+            </div>
+            <div class="answer-options">
+                <button class="btn-answer" onclick="selectAnswer(this, 'page-loading')">Paris</button>
+                <button class="btn-answer" onclick="selectAnswer(this, 'page-loading')">Tokyo</button>
+                <button class="btn-answer" onclick="selectAnswer(this, 'page-loading')">New York</button>
+                <button class="btn-answer" onclick="selectAnswer(this, 'page-loading')">Sydney</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Loading Page -->
+    <div id="page-loading" class="page">
+        <div class="container">
+            <div class="loader"></div>
+            <p>Preparing something special...</p>
+        </div>
+    </div>
+
+    <!-- Birthday Wish Page -->
+    <div id="page-birthday" class="page">
+        <div class="birthday-container">
+            <button class="music-button" id="musicButton" onclick="toggleMusic()">
+                <span id="musicIcon">🔊</span>
+            </button>
+            <div class="birthday-heading">
+                <h1 class="script-font">Happy Birthday</h1>
+            </div>
+            <div class="birthday-message">
+                <p id="typewriter-text"></p>
+            </div>
+            <div class="birthday-card">
+                <div class="card-glow"></div>
+                <div class="card-content">
+                    <h2>🎉 Make a Wish 🎉</h2>
+                    <p>May all your dreams come true today and always. You deserve all the happiness in the world!</p>
+                </div>
+            </div>
+            <button class="btn-primary btn-pulse" onclick="goToPage('page-gallery')">One More Thing →</button>
+        </div>
+        <audio id="birthdayMusic" loop>
+            <source src="J._Cole_-_No_Role_Modelz_(mp3.pm).mp3" type="audio/mpeg">
+        </audio>
+    </div>
+
+    <!-- Gallery Page -->
+    <div id="page-gallery" class="page">
+        <div class="gallery-container">
+            <h2 class="gallery-title">Memory Gallery</h2>
+            <div class="polaroid-grid">
+                <div class="polaroid" style="transform: rotate(-3deg)">
+                    <div class="polaroid-photo">
+                        <div class="photo-placeholder">📸</div>
+                    </div>
+                    <div class="polaroid-caption">
+                        <p class="handwritten">Best day ever!</p>
+                    </div>
+                </div>
+                <div class="polaroid" style="transform: rotate(2deg)">
+                    <div class="polaroid-photo">
+                        <div class="photo-placeholder">🎉</div>
+                    </div>
+                    <div class="polaroid-caption">
+                        <p class="handwritten">So happy!</p>
+                    </div>
+                </div>
+                <div class="polaroid" style="transform: rotate(-2deg)">
+                    <div class="polaroid-photo">
+                        <div class="photo-placeholder">💕</div>
+                    </div>
+                    <div class="polaroid-caption">
+                        <p class="handwritten">Love this!</p>
+                    </div>
+                </div>
+                <div class="polaroid" style="transform: rotate(4deg)">
+                    <div class="polaroid-photo">
+                        <div class="photo-placeholder">✨</div>
+                    </div>
+                    <div class="polaroid-caption">
+                        <p class="handwritten">Magical!</p>
+                    </div>
+                </div>
+                <div class="polaroid" style="transform: rotate(-1deg)">
+                    <div class="polaroid-photo">
+                        <div class="photo-placeholder">🌟</div>
+                    </div>
+                    <div class="polaroid-caption">
+                        <p class="handwritten">Amazing!</p>
+                    </div>
+                </div>
+                <div class="polaroid" style="transform: rotate(3deg)">
+                    <div class="polaroid-photo">
+                        <div class="photo-placeholder">🎂</div>
+                    </div>
+                    <div class="polaroid-caption">
+                        <p class="handwritten">Perfect!</p>
+                    </div>
+                </div>
+            </div>
+            <button class="btn-primary btn-pulse" onclick="goToPage('page-end')">Continue →</button>
+        </div>
+    </div>
+
+    <!-- End Page -->
+    <div id="page-end" class="page">
+        <div class="end-container">
+            <div class="large-heart">❤️</div>
+            <div class="end-message">
+                <p class="fade-in-text" style="animation-delay: 0.5s">Made with</p>
+                <p class="fade-in-text heart-text" style="animation-delay: 1s">❤️</p>
+                <p class="fade-in-text" style="animation-delay: 1.5s">especially for you.</p>
+            </div>
+            <button class="btn-primary btn-pulse fade-in-text" style="animation-delay: 2s" onclick="goToPage('page-welcome')">Replay the Surprise</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
