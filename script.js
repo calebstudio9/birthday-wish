@@ -195,14 +195,11 @@ function fadeTransition(currentPage, targetPage, pageId) {
             }, 3000);
         }
 
-        // Trigger confetti and birthday effects on birthday page
+        // Trigger birthday reveal animation on birthday page
         if (pageId === 'page-birthday') {
-            triggerConfetti();
             addBirthdayBalloons();
             playBirthdayMusic();
-            setTimeout(() => {
-                typeWriter('✨ Today is your special day! ✨', 'typewriter-text', 30);
-            }, 500);
+            startBirthdayReveal();
         }
 
         // Trigger end page effects
@@ -211,6 +208,25 @@ function fadeTransition(currentPage, targetPage, pageId) {
             addWarmLights();
         }
 
+        // Trigger gallery animations
+        if (pageId === 'page-gallery') {
+            setTimeout(() => {
+                animateGalleryCards();
+            }, 500);
+        }
+
+        // Reset ALL question buttons globally to prevent stuck states
+        const allQuestionButtons = document.querySelectorAll('.btn-answer');
+        allQuestionButtons.forEach(btn => {
+            btn.style.pointerEvents = 'auto';
+            btn.style.background = 'rgba(255, 255, 255, 0.1)';
+            btn.style.transform = 'scale(1)';
+            btn.style.boxShadow = '0 4px 15px rgba(0, 0, 0, 0.1)';
+            btn.style.transition = 'all 0.3s ease';
+            const ripples = btn.querySelectorAll('span');
+            ripples.forEach(ripple => ripple.remove());
+        });
+
         // Pause music when leaving birthday page
         if (currentPage && currentPage.id === 'page-birthday') {
             pauseBirthdayMusic();
@@ -218,8 +234,38 @@ function fadeTransition(currentPage, targetPage, pageId) {
     }, currentPage ? 300 : 0);
 }
 
+// Update progress glow position
+function updateProgressGlow(page) {
+    const progressFill = page.querySelector('.progress-fill');
+    const progressGlow = page.querySelector('.progress-glow');
+    
+    if (progressFill && progressGlow) {
+        const width = progressFill.style.width;
+        progressGlow.style.right = `calc(100% - ${width})`;
+    }
+}
+
 // Handle answer selection with animation
 function selectAnswer(button, nextPageId) {
+    const currentPage = document.querySelector('.page.active');
+    const buttons = currentPage.querySelectorAll('.btn-answer');
+    const questionNumber = currentPage.dataset.question;
+    const answerText = button.textContent;
+    
+    // Save answer to Local Storage
+    saveAnswer(questionNumber, answerText);
+    
+    // Disable all buttons immediately
+    buttons.forEach(btn => {
+        btn.style.pointerEvents = 'none';
+        btn.style.transition = 'all 0.3s ease';
+    });
+    
+    // Add selected state to clicked button
+    button.style.background = 'linear-gradient(135deg, var(--primary-pink) 0%, var(--accent-purple) 100%)';
+    button.style.transform = 'scale(0.95)';
+    button.style.boxShadow = '0 0 30px rgba(255, 79, 139, 0.6)';
+    
     // Add ripple effect
     const rect = button.getBoundingClientRect();
     const x = event.clientX - rect.left;
@@ -234,17 +280,65 @@ function selectAnswer(button, nextPageId) {
     ripple.style.background = 'rgba(255, 255, 255, 0.5)';
     ripple.style.borderRadius = '50%';
     ripple.style.transform = 'translate(-50%, -50%)';
-    ripple.style.animation = 'ripple 0.6s ease-out';
+    ripple.style.animation = 'ripple 0.5s ease-out';
     ripple.style.pointerEvents = 'none';
     
     button.appendChild(ripple);
     
-    setTimeout(() => ripple.remove(), 600);
+    setTimeout(() => ripple.remove(), 500);
     
-    // Navigate to next question after short delay
+    // Reset buttons before navigating
     setTimeout(() => {
+        buttons.forEach(btn => {
+            btn.style.pointerEvents = 'auto';
+            btn.style.background = 'rgba(255, 255, 255, 0.1)';
+            btn.style.transform = 'scale(1)';
+            btn.style.boxShadow = '0 4px 15px rgba(0, 0, 0, 0.1)';
+        });
         goToPage(nextPageId);
-    }, 300);
+    }, 400);
+}
+
+// Save answer to Local Storage
+function saveAnswer(questionNumber, answer) {
+    const answers = JSON.parse(localStorage.getItem('quizAnswers')) || {};
+    answers[`question${questionNumber}`] = answer;
+    localStorage.setItem('quizAnswers', JSON.stringify(answers));
+    console.log('Answer saved:', answer);
+}
+
+// Get all answers from Local Storage
+function getAnswers() {
+    return JSON.parse(localStorage.getItem('quizAnswers')) || {};
+}
+
+// Clear all answers from Local Storage
+function clearAnswers() {
+    localStorage.removeItem('quizAnswers');
+    console.log('All answers cleared');
+}
+
+// Animate question elements on page load
+function animateQuestionElements() {
+    const currentPage = document.querySelector('.page.active');
+    if (!currentPage || !currentPage.classList.contains('question-page')) return;
+    
+    const questionCard = currentPage.querySelector('.question-card');
+    const buttons = currentPage.querySelectorAll('.btn-answer');
+    
+    // Reset button styles completely
+    buttons.forEach(btn => {
+        // Force reset to default values
+        btn.style.pointerEvents = 'auto';
+        btn.style.background = 'rgba(255, 255, 255, 0.1)';
+        btn.style.transform = 'scale(1)';
+        btn.style.boxShadow = '0 4px 15px rgba(0, 0, 0, 0.1)';
+        btn.style.transition = 'all 0.3s ease';
+        
+        // Remove any ripple elements
+        const ripples = btn.querySelectorAll('span');
+        ripples.forEach(ripple => ripple.remove());
+    });
 }
 
 // Trigger confetti celebration
@@ -255,39 +349,29 @@ function triggerConfetti() {
         startVelocity: 30,
         spread: 360,
         ticks: 60,
-        zIndex: 1000
+        gravity: 0,
+        colors: ['#FF4F8B', '#A855F7', '#FFD1E4', '#FFFFFF']
     };
-    
+
     const randomInRange = (min, max) => Math.random() * (max - min) + min;
-    
-    const interval = setInterval(() => {
+
+    const interval = setInterval(function() {
         const timeLeft = animationEnd - Date.now();
-        
+
         if (timeLeft <= 0) {
             return clearInterval(interval);
         }
-        
+
         const particleCount = 50 * (timeLeft / duration);
         
-        confetti({
-            ...defaults,
-            particleCount,
-            origin: {
-                x: randomInRange(0.1, 0.3),
-                y: Math.random() - 0.2
-            },
-            colors: ['#FF4F8B', '#A855F7', '#FFD1E4', '#FFFFFF']
-        });
-        
-        confetti({
-            ...defaults,
-            particleCount,
-            origin: {
-                x: randomInRange(0.7, 0.9),
-                y: Math.random() - 0.2
-            },
-            colors: ['#FF4F8B', '#A855F7', '#FFD1E4', '#FFFFFF']
-        });
+        confetti(Object.assign({}, defaults, { 
+            particleCount, 
+            origin: { x: randomInRange(0.1, 0.3), y: Math.random() - 0.2 } 
+        }));
+        confetti(Object.assign({}, defaults, { 
+            particleCount, 
+            origin: { x: randomInRange(0.7, 0.9), y: Math.random() - 0.2 } 
+        }));
     }, 250);
 }
 
@@ -308,6 +392,73 @@ function typeWriter(text, elementId, speed = 50) {
     }
     
     type();
+}
+
+// Birthday page reveal animation sequence
+function startBirthdayReveal() {
+    const birthdayTitle = document.getElementById('birthdayTitle');
+    const typewriterText = document.getElementById('typewriter-text');
+    const revealBtn = document.getElementById('birthdayRevealBtn');
+    
+    const birthdayMessage = `# 🎉 Happy Birthday, Princess! 🎂💖
+
+Hey Princess,
+
+**Making it through this little surprise means you've reached the most important part.** 😊
+
+Happy Birthday to one of the most amazing people I know! 🥳
+
+I'm so grateful to have you as my best friend. Thank you for all the laughter, support, and wonderful memories we've shared. Your kindness and beautiful spirit make life brighter for the people around you.
+
+As you celebrate today, I pray that this new year brings you happiness, good health, success, and countless blessings. May all your dreams come true, and may you always have a reason to smile.
+
+Never stop believing in yourself—you have so much greatness ahead of you.
+
+Enjoy your special day, make beautiful memories, and remember that you are truly appreciated.
+
+**Happy Birthday once again, Princess!** ❤️🎈`;
+    
+    // Reset all elements
+    birthdayTitle.style.animation = 'none';
+    birthdayTitle.offsetHeight; // Trigger reflow
+    birthdayTitle.style.animation = 'birthdayTitleReveal 1s cubic-bezier(0.34, 1.56, 0.64, 1) forwards, headingGlow 3s ease-in-out infinite';
+    
+    typewriterText.classList.remove('visible');
+    typewriterText.textContent = '';
+    revealBtn.classList.remove('visible');
+    
+    // Initial confetti burst
+    setTimeout(() => {
+        triggerConfetti();
+    }, 500);
+    
+    // Start typewriter after heading appears
+    setTimeout(() => {
+        typewriterText.classList.add('visible');
+        typeWriter(birthdayMessage, 'typewriter-text', 25);
+    }, 1200);
+    
+    // Continue lighter confetti bursts during typing
+    let confettiInterval = setInterval(() => {
+        const defaults = {
+            startVelocity: 20,
+            spread: 180,
+            particleCount: 30,
+            gravity: 0.5,
+            colors: ['#FF4F8B', '#A855F7', '#FFD1E4', '#FFFFFF']
+        };
+        confetti(Object.assign({}, defaults, { origin: { x: Math.random(), y: Math.random() - 0.2 } }));
+    }, 2500);
+    
+    // Stop confetti after typing finishes (approximately 5 seconds)
+    setTimeout(() => {
+        clearInterval(confettiInterval);
+    }, 6500);
+    
+    // Show reveal button after typing finishes
+    setTimeout(() => {
+        revealBtn.classList.add('visible');
+    }, 6800);
 }
 
 // Music control
@@ -406,6 +557,49 @@ function addWarmLights() {
         light.style.animationDuration = (4 + Math.random() * 2) + 's';
         container.appendChild(light);
     }
+}
+
+// Animate gallery cards sequentially
+function animateGalleryCards() {
+    const cards = document.querySelectorAll('.memory-card');
+    const continueBtn = document.getElementById('galleryContinueBtn');
+    
+    // Reset cards to initial state
+    cards.forEach(card => {
+        card.classList.remove('visible');
+        card.style.opacity = '0';
+        card.style.transform = 'scale(0.9) translateY(30px)';
+    });
+    
+    // Hide continue button initially
+    if (continueBtn) {
+        continueBtn.classList.remove('visible');
+    }
+    
+    // Animate cards with staggered delay
+    cards.forEach((card, index) => {
+        const delay = index * 400; // 400ms delay between each card
+        
+        setTimeout(() => {
+            card.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+            card.style.opacity = '1';
+            card.style.transform = 'scale(1) translateY(0)';
+            
+            // Show caption after card appears
+            setTimeout(() => {
+                card.classList.add('visible');
+            }, 300);
+            
+            // Show continue button after last card
+            if (index === cards.length - 1) {
+                setTimeout(() => {
+                    if (continueBtn) {
+                        continueBtn.classList.add('visible');
+                    }
+                }, 1000);
+            }
+        }, delay);
+    });
 }
 
 // Add ripple effect to buttons

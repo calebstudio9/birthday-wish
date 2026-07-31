@@ -73,13 +73,13 @@
                 <div class="question-number">Question 2 of 4</div>
             </div>
             <div class="question-card">
-                <h2>What's your favorite season?</h2>
+                <h2>Who is your favorite musician?</h2>
             </div>
             <div class="answer-options">
-                <button class="btn-answer" onclick="selectAnswer(this, 'page-question3')">Spring</button>
-                <button class="btn-answer" onclick="selectAnswer(this, 'page-question3')">Summer</button>
-                <button class="btn-answer" onclick="selectAnswer(this, 'page-question3')">Autumn</button>
-                <button class="btn-answer" onclick="selectAnswer(this, 'page-question3')">Winter</button>
+                <button class="btn-answer" onclick="selectAnswer(this, 'page-question3')">Gunna</button>
+                <button class="btn-answer" onclick="selectAnswer(this, 'page-question3')">J Cole</button>
+                <button class="btn-answer" onclick="selectAnswer(this, 'page-question3')">Drake</button>
+                <button class="btn-answer" onclick="selectAnswer(this, 'page-question3')">Zinoleesky</button>
             </div>
         </div>
     </div>
@@ -97,10 +97,10 @@
                 <h2>What's your favorite food?</h2>
             </div>
             <div class="answer-options">
-                <button class="btn-answer" onclick="selectAnswer(this, 'page-question4')">Pizza</button>
-                <button class="btn-answer" onclick="selectAnswer(this, 'page-question4')">Sushi</button>
-                <button class="btn-answer" onclick="selectAnswer(this, 'page-question4')">Pasta</button>
-                <button class="btn-answer" onclick="selectAnswer(this, 'page-question4')">Burger</button>
+                <button class="btn-answer" onclick="selectAnswer(this, 'page-question4')">Fried Rice</button>
+                <button class="btn-answer" onclick="selectAnswer(this, 'page-question4')">Jollof</button>
+                <button class="btn-answer" onclick="selectAnswer(this, 'page-question4')">Banku</button>
+                <button class="btn-answer" onclick="selectAnswer(this, 'page-question4')">Fufu</button>
             </div>
         </div>
     </div>
@@ -134,29 +134,19 @@
         </div>
     </div>
 
-    <!-- Birthday Wish Page -->
+    <!-- Birthday Page -->
     <div id="page-birthday" class="page">
         <div class="birthday-container">
-            <button class="music-button" id="musicButton" onclick="toggleMusic()">
-                <span id="musicIcon">🔊</span>
-            </button>
             <div class="birthday-heading">
-                <h1 class="script-font">Happy Birthday</h1>
+                <h1 class="script-font birthday-title" id="birthdayTitle">Happy Birthday, Princess! 🎉</h1>
             </div>
             <div class="birthday-message">
                 <p id="typewriter-text"></p>
             </div>
-            <div class="birthday-card">
-                <div class="card-glow"></div>
-                <div class="card-content">
-                    <h2>🎉 Make a Wish 🎉</h2>
-                    <p>May all your dreams come true today and always. You deserve all the happiness in the world!</p>
-                </div>
-            </div>
-            <button class="btn-primary btn-pulse" onclick="goToPage('page-gallery')">One More Thing →</button>
+            <button class="btn-primary btn-pulse birthday-reveal-btn" id="birthdayRevealBtn" onclick="goToPage('page-gallery')"> Memories ❤️</button>
         </div>
         <audio id="birthdayMusic" loop>
-            <source src="audio/J._Cole_-_No_Role_Modelz_(mp3.pm).mp3" type="audio/mpeg">
+            <source src="audio/J._Cole_-_Applying_Pressure_(mp3.pm).mp3" type="audio/mpeg">
         </audio>
     </div>
 
@@ -164,57 +154,63 @@
     <div id="page-gallery" class="page">
         <div class="gallery-container">
             <h2 class="gallery-title">Memory Gallery</h2>
-            <div class="polaroid-grid">
-                <div class="polaroid" style="transform: rotate(-3deg)">
-                    <div class="polaroid-photo">
-                        <div class="photo-placeholder">📸</div>
+            <div class="gallery-grid">
+                <div class="memory-card" data-index="0" style="transform: rotate(-2deg)">
+                    <div class="memory-photo">
+                        <img src="images/pic 1.jpg" alt="Memory 1" class="gallery-image" loading="lazy">
                     </div>
-                    <div class="polaroid-caption">
-                        <p class="handwritten">Best day ever!</p>
-                    </div>
-                </div>
-                <div class="polaroid" style="transform: rotate(2deg)">
-                    <div class="polaroid-photo">
-                        <div class="photo-placeholder">🎉</div>
-                    </div>
-                    <div class="polaroid-caption">
-                        <p class="handwritten">So happy!</p>
+                    <div class="memory-caption">
+                        <p class="caption-text">Best day ever!</p>
+                        <p class="caption-date">March 19, 2026</p>
                     </div>
                 </div>
-                <div class="polaroid" style="transform: rotate(-2deg)">
-                    <div class="polaroid-photo">
-                        <div class="photo-placeholder">💕</div>
+                <div class="memory-card" data-index="1" style="transform: rotate(2deg)">
+                    <div class="memory-photo">
+                        <img src="images/pic 2.jpg" alt="Memory 2" class="gallery-image" loading="lazy">
                     </div>
-                    <div class="polaroid-caption">
-                        <p class="handwritten">Love this!</p>
-                    </div>
-                </div>
-                <div class="polaroid" style="transform: rotate(4deg)">
-                    <div class="polaroid-photo">
-                        <div class="photo-placeholder">✨</div>
-                    </div>
-                    <div class="polaroid-caption">
-                        <p class="handwritten">Magical!</p>
+                    <div class="memory-caption">
+                        <p class="caption-text">Love This!</p>
+                        <p class="caption-date">January 3, 2026</p>
                     </div>
                 </div>
-                <div class="polaroid" style="transform: rotate(-1deg)">
-                    <div class="polaroid-photo">
-                        <div class="photo-placeholder">🌟</div>
+                <div class="memory-card" data-index="2" style="transform: rotate(-3deg)">
+                    <div class="memory-photo">
+                        <img src="images/pic 3.jpg" alt="Memory 3" class="gallery-image" loading="lazy">
                     </div>
-                    <div class="polaroid-caption">
-                        <p class="handwritten">Amazing!</p>
+                    <div class="memory-caption">
+                        <p class="caption-text">Amazing!</p>
+                        <p class="caption-date">April 9, 2025</p>
                     </div>
                 </div>
-                <div class="polaroid" style="transform: rotate(3deg)">
-                    <div class="polaroid-photo">
-                        <div class="photo-placeholder">🎂</div>
+                <div class="memory-card" data-index="3" style="transform: rotate(3deg)">
+                    <div class="memory-photo">
+                        <img src="images/pic 4.jpg" alt="Memory 4" class="gallery-image" loading="lazy">
                     </div>
-                    <div class="polaroid-caption">
-                        <p class="handwritten">Perfect!</p>
+                    <div class="memory-caption">
+                        <p class="caption-text">Magical!</p>
+                        <p class="caption-date">May 18, 2026</p>
+                    </div>
+                </div>
+                <div class="memory-card" data-index="4" style="transform: rotate(-1deg)">
+                    <div class="memory-photo">
+                        <img src="images/pic 5.jpg" alt="Memory 5" class="gallery-image" loading="lazy">
+                    </div>
+                    <div class="memory-caption">
+                        <p class="caption-text">My wallpaper!</p>
+                        <p class="caption-date">August 12, 2025</p>
+                    </div>
+                </div>
+                <div class="memory-card" data-index="5" style="transform: rotate(2deg)">
+                    <div class="memory-photo">
+                        <img src="images/pic 6.jpg" alt="Memory 6" class="gallery-image" loading="lazy">
+                    </div>
+                    <div class="memory-caption">
+                        <p class="caption-text">Perfect!</p>
+                        <p class="caption-date">August 12, 2025</p>
                     </div>
                 </div>
             </div>
-            <button class="btn-primary btn-pulse" onclick="goToPage('page-end')">Continue →</button>
+            <button class="gallery-continue-btn" id="galleryContinueBtn" onclick="goToPage('page-end')">Continue ❤️</button>
         </div>
     </div>
 
